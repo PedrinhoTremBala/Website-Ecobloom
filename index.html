@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EcoBloom — Loja</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <meta name="description" content="Loja exemplo inspirada no Mercado Livre, estilizada em tons de verde.">
+
+</head>
+
+<body onload="verificarLogin()">
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/home/home.html" class="brand-link"
+                style="display: flex; align-items: center; gap: 0.9rem; text-decoration: none;">
+                <img src="/img/logo1.png" alt="EcoBloom" class="brand-logo">
+                <div class="brand-text">
+                    <h1 style="color: inherit;">EcoBloom</h1>
+                    <small style="color: inherit;">Produtos naturais & sustentáveis</small>
+                </div>
+            </a>
+            <div class="search-bar">
+                <form class="search-form" onsubmit="return false">
+                    <input type="search" placeholder="Buscar produtos" aria-label="Buscar">
+                    <button class="search-btn" title="Buscar">🔍</button>
+                    <select class="search-cats" aria-label="Categorias">
+                        <option>Todas as categorias</option>
+                        <option>Maquiagem</option>
+                        <option>Cremes</option>
+                        <option>Produtos Capilares</option>
+                        <option>Higiene</option>
+                        <option>Fragrancias</option>
+                    </select>
+                </form>
+            </div>
+            <div class="header-actions">
+                <a class="icon-btn" href="/cadastro/cadastro.html" title="cadastro">Cadastrar-se</a>
+                <a class="icon-btn" href="login/login.html" title="login">Entrar</a>
+                <div class="menu-container">
+                    <button id="menuBtn" class="menu-btn" onclick="toggleMenu()" aria-expanded="false"
+                        aria-controls="dropdownMenu" aria-label="Abrir menu">☰</button>
+                    <div class="dropdown-menu" id="dropdownMenu" role="menu" aria-hidden="true">
+                        <a role="menuitem" href="/favoritos/favoritos.html">❤ Itens Favoritos</a>
+                        <a role="menuitem" href="/carrinho/carrinho.html">🛒 Ver Carrinho</a>
+                        <a role="menuitem" href="/suporte/suporte.html">📞 Suporte</a>
+                        <a role="menuitem" href="/login/login.html">🚪 Sair da Conta</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="nav-categories">
+        <div class="container">
+            <ul class="cats-list">
+                <li><a href="#ofertas"><span class="cat-ico"></span> 20% De Desconto</a></li>
+                <li><a href="#mais"><span class="cat-ico"></span> 10% De Desconto</a></li>
+                <li><a href="#novos"><span class="cat-ico"></span> Novos Produtos</a></li>
+                <li><a href="#perguntas"><span class="cat-ico"></span> Perguntas </a></li>
+                <li><a href="#nos"><span class="cat-ico"></span> Sobre Nós</a></li>
+                <li><a href="#rod"><span class="cat-ico"></span> Outros</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-carousel" id="heroCarousel">
+                <div class="slide active">
+                    <div class="slide-left">
+                        <h2>PRODUTOS NATURAIS, VOCÊ SÓ ENCONTRA AQUI, NA ECOBLOOM</h2>
+                        <p>Descontos exclusivos, preços acessiveis e parcelamento em até 6x.</p>
+                        <div class="hero-cta">
+                            <a href="#ofertas" class="btn-primary">Ver Ofertas</a>
+                            <a href="#mais" class="btn-outline">Ver Mais Vendidos</a>
+                        </div>
+                    </div>
+                    <div class="slide-right">
+                        <img src="img/compras.png" alt="Banner 1">
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-left">
+                        <h2>NOSSOS PRODUTOS SAO TOTALMENTE VEGANOS</h2>
+                        <p>Nossos produtos não sao testados em animais</p>
+                        <div class="hero-cta">
+                            <a href="#ofertas" class="btn-primary">Ver Ofertas</a>
+                            <a href="#mais" class="btn-outline">Ver Mais Vendidos</a>
+                        </div>
+                    </div>
+                    <div class="slide-right">
+                        <img src="/img/coelho.png" alt="Banner 2" width="200px">
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-left">
+                        <h2>Não se preocupe com o meio ambiente, a gente se preocupa por voce</h2>
+                        <p>Nossas embalagens são naturais e reciclavies</p>
+                        <div class="hero-cta">
+                            <a href="#ofertas" class="btn-primary">Ver Ofertas</a>
+                            <a href="#mais" class="btn-outline">Ver Mais Vendidos</a>
+                        </div>
+                    </div>
+                    <div class="slide-right">
+                        <img src="img/planeta.png" alt="Banner 3">
+                    </div>
+                </div>
+                <button class="carousel-btn prev" id="carouselPrev">‹</button>
+                <button class="carousel-btn next" id="carouselNext">›</button>
+            </div>
+        </div>
+    </section>
+    <section id="nos"></section>
+    <section class="ofertas container">
+        <header class="section-header">
+            <h3>Um pouco sobre nós</h3>
+        </header>
+    </section>
+    <section class="features">
+        <div class="container features-grid">
+            <div class="feature">
+                <img src="img/motoboy.png" alt="motoboy" width="150px">
+                <h4>Nosso frete é rapido</h4>
+                <p>Garantia até 7 dias</p>
+            </div>
+            <div class="feature">
+                <img src="img/formas.png" alt="" width="200px" height="120">
+                <h4>Diversas formas de pagamento</h4>
+                <p>Parcelamos nossos produtos até 6x</p>
+            </div>
+            <div class="feature">
+                <img src="img/star.png" alt="" width="160px" height="150px">
+                <h4>Gostou? Não Gostou?
+                    <br> Avalie-nos
+                </h4>
+                <p>Precisamos da sua opinião para<br> sempre trazer o melhor para nossos clientes</p>
+            </div>
+            <div class="feature">
+                <img src="img/comprando.png" alt="" width="120px">
+                <h4>A partir de 5 compras na nossa loja</h4>
+                <p>A sua proxima compra é com frete gratis</p>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <section id="ofertas"></section>
+    <section class="ofertas container">
+        <header class="section-header">
+            <h3>Ofertas do Dia</h3>
+        </header>
+        <div class="product-row">
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/creme.jpg" alt="creme">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Creme Hidratante</h4>
+                    <p class="product-price">
+                        R$ 39,90 <span class="old-price">R$ 49,90</span>
+                    </p>
+                    <p class="product-info">20% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Creme Hidratante" data-preco="R$ 39,90"
+                            data-oldpreco="R$ 49,90" data-desconto="-20%" data-imagem="/img/creme.jpg"
+                            data-descricao="O Creme Hidratante EcoBloom possui fórmula natural, ação profunda de hidratação e é excelente para peles secas."
+                            data-rating="4.8" data-reviews="345" data-seller="Loja EcoBloom" data-frete="10% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Creme Hidratante" data-preco="R$ 39,90"
+                            data-imagem="/img/creme.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Creme Hidratante" data-preco="R$ 39,90"
+                            data-imagem="/img/creme.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/coco.jpg" alt="Olóo de coco">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Oléo de coco</h4>
+                    <p class="product-price">
+                        R$ 55,90 <span class="old-price">R$ 69,90</span>
+                    </p>
+                    <p class="product-info">20% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Oléo de coco" data-preco="R$ 55,90"
+                            data-oldpreco="R$ 69,90" data-desconto="-20%" data-imagem="/img/coco.jpg"
+                            data-descricao="Versátil e puro, nosso óleo de coco 100% natural hidrata a pele e cabelo, além de ser perfeito para cuidados diários com um toque vegano e sustentável."
+                            data-rating="5.0" data-reviews="559" data-seller="Loja EcoBloom" data-frete="13% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Oléo de coco" data-preco="R$ 55,90"
+                            data-imagem="/img/coco.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Oléo de coco" data-preco="R$ 55,90"
+                            data-imagem="/img/coco.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/solar.jpg" alt="Protetor Solar">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Protetor Solar</h4>
+                    <p class="product-price">
+                        R$ 95,90 <span class="old-price">R$ 119,90</span>
+                    </p>
+                    <p class="product-info">20% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Protetor Solar" data-preco="R$ 95,90"
+                            data-oldpreco="R$ 119,90" data-desconto="-20%" data-imagem="/img/solar.jpg"
+                            data-descricao="Protetor solar natural e vegano, formulado com ingredientes de origem vegetal e minerais, livre de químicos agressivos. Protege contra os raios UVA e UVB, hidrata a pele e é ideal para uso diário, respeitando você e o meio ambiente."
+                            data-rating="4.6" data-reviews="221" data-seller="Loja EcoBloom" data-frete="8% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Protetor Solar" data-preco="R$ 95,90"
+                            data-imagem="/img/solar.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Protetor Solar" data-preco="R$ 95,90"
+                            data-imagem="/img/solar.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/desodorante.jpg" alt="Desodorante">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Desodorante</h4>
+                    <p class="product-price">
+                        R$ 9,90 <span class="old-price">R$ 11,90</span>
+                    </p>
+                    <p class="product-info">20% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Desodorante" data-preco="R$ 9,90"
+                            data-oldpreco="R$ 11,90" data-desconto="-20%" data-imagem="/img/desodorante.jpg"
+                            data-descricao="Mantém você fresco o dia todo com ingredientes naturais e veganos, sem agredir a pele ou o planeta. Proteção eficaz e suave para seu cuidado diário."
+                            data-rating="4.2" data-reviews="124" data-seller="Loja EcoBloom" data-frete="11% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Desodorante" data-preco="R$ 9,90"
+                            data-imagem="/img/desodorante.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Desodorante" data-preco="R$ 9,90"
+                            data-imagem="/img/desodorante.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <section id="mais"></section>
+    <section class="mais-vendidos container">
+        <header class="section-header">
+            <h1>Mais Vendidos</h1>
+        </header>
+        <div class="grid-products">
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/sabonete.jpg" alt="Sabonete">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Sabonete</h4>
+                    <p class="product-price">
+                        R$ 6,90 <span class="old-price">R$ 7,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Sabonete" data-preco="R$ 6,90"
+                            data-oldpreco="R$ 7,90" data-desconto="-10%" data-imagem="/img/sabonete.jpg"
+                            data-descricao="Limpeza suave e natural para sua pele, com ingredientes veganos que cuidam sem ressecar. Perfeito para o uso diário com respeito ao meio ambiente."
+                            data-rating="4.4" data-reviews="301" data-seller="Loja EcoBloom" data-frete="Frete Grátis"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Sabonete" data-preco="R$ 6,90"
+                            data-imagem="/img/sabonete.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Sabonete" data-preco="R$ 6,90"
+                            data-imagem="/img/Sabonete.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/gloss.jpg" alt="Gloss">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Gloss</h4>
+                    <p class="product-price">
+                        R$ 26,90 <span class="old-price">R$ 29,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Gloss" data-preco="R$ 26,90"
+                            data-oldpreco="R$ 29,90" data-desconto="-10%" data-imagem="/img/gloss.jpg"
+                            data-descricao="Realce seu sorriso com brilho e cuidado. Fórmula natural e vegana que hidrata os lábios, deixando-os radiantes e protegidos."
+                            data-rating="4.9" data-reviews="674" data-seller="Loja EcoBloom" data-frete="5% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Gloss" data-preco="R$ 26,90" data-imagem="/img/gloss.jpg"
+                            onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Gloss" data-preco="R$ 26,90" data-imagem="/img/gloss.jpg"
+                            onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/minoxidil.jpg" alt="Minoxidil">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Minoxidil</h4>
+                    <p class="product-price">
+                        R$ 89,90 <span class="old-price">R$ 99,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Minoxidil" data-preco="R$ 89,90"
+                            data-oldpreco="R$ 99,90" data-desconto="-10%" data-imagem="/img/minoxidil.jpg"
+                            data-descricao="Estimule o crescimento saudável dos seus cabelos com nosso minoxidil formulado com ingredientes naturais e veganos, oferecendo cuidado eficaz e respeitando sua pele e o meio ambiente."
+                            data-rating="4.3" data-reviews="92" data-seller="Loja EcoBloom" data-frete="12% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Minoxidil" data-preco="R$ 89,90"
+                            data-imagem="/img/minoxidil.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Minoxidil" data-preco="R$ 89,90"
+                            data-imagem="/img/minoxidil.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/perfume.jpg" alt="Perfume">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Perfume</h4>
+                    <p class="product-price">
+                        R$ 169,90 <span class="old-price">R$ 189,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Perfume" data-preco="R$ 169,90"
+                            data-oldpreco="R$ 189,90" data-desconto="-10%" data-imagem="/img/perfume.jpg"
+                            data-descricao="Fragrância delicada e envolvente, feita com ingredientes naturais e veganos, que deixam você perfumado com respeito à pele e à natureza."
+                            data-rating="5.0" data-reviews="1283" data-seller="Loja EcoBloom" data-frete="15% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Perfume" data-preco="R$ 169,90"
+                            data-imagem="/img/perfume.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Perfume" data-preco="R$ 169,90"
+                            data-imagem="/img/perfume.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/base.jpg" alt="Base Líquida">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Base Líquida</h4>
+                    <p class="product-price">
+                        R$ 62,90 <span class="old-price">R$ 69,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Base Líquida" data-preco="R$ 62,90"
+                            data-oldpreco="R$ 69,90" data-desconto="-10%" data-imagem="/img/base.jpg"
+                            data-descricao="Cobertura leve e acabamento natural com ingredientes veganos que cuidam da pele, proporcionando um visual radiante e saudável o dia todo."
+                            data-rating="4.7" data-reviews="50" data-seller="Loja EcoBloom" data-frete="5% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Base Líquida" data-preco="R$ 62,90"
+                            data-imagem="/img/base.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Base Líquida" data-preco="R$ 62,90"
+                            data-imagem="/img/base.jpg" onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/batom.jpg" alt="Batom">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Batom</h4>
+                    <p class="product-price">
+                        R$ 16,90 <span class="old-price">R$ 19,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Batom" data-preco="R$ 16,90"
+                            data-oldpreco="R$ 19,90" data-desconto="-10%" data-imagem="/img/batom.jpg"
+                            data-descricao="Cor intensa e cuidado para seus lábios, com fórmula natural e vegana que hidrata enquanto realça sua beleza de forma consciente."
+                            data-rating="3.5" data-reviews="109" data-seller="Loja EcoBloom" data-frete="7% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Batom" data-preco="R$ 16,90" data-imagem="/img/batom.jpg"
+                            onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Batom" data-preco="R$ 16,90" data-imagem="/img/batom.jpg"
+                            onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/shampoo.jpg" alt="Shampoo">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Shampoo</h4>
+                    <p class="product-price">
+                        R$ 52,90 <span class="old-price">R$ 59,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Shampoo" data-preco="R$ 52,90"
+                            data-oldpreco="R$ 59,90" data-desconto="-10%" data-imagem="/img/shampoo.jpg"
+                            data-descricao="Limpeza suave e nutritiva para todos os tipos de cabelo, com fórmula natural e vegana que fortalece e revitaliza, respeitando seu couro cabeludo e o meio ambiente."
+                            data-rating="4.0" data-reviews="432" data-seller="Loja EcoBloom" data-frete="10% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Shampoo" data-preco="R$ 52,90"
+                            data-imagem="/img/shampoo.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Shampoo" data-preco="R$ 52,90" data-imagem="/img/shampoo.jpg"
+                            onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card">
+                <div class="product-img">
+                    <img src="/img/mascara.jpg" alt="Máscara">
+                </div>
+                <div class="product-body">
+                    <h4 class="product-title">Máscara</h4>
+                    <p class="product-price">
+                        R$ 89,90 <span class="old-price">R$ 99,90</span>
+                    </p>
+                    <p class="product-info">10% De Desconto</p>
+                    <div class="btn-group">
+                        <a class="btn-small" href="/pagamento/pagamento.html">Comprar</a>
+                        <button class="btn-small btn-saiba" data-nome="Máscara" data-preco="R$ 89,90"
+                            data-oldpreco="R$ 99,90" data-desconto="-10%" data-imagem="/img/mascara.jpg"
+                            data-descricao="Tratamento profundo e delicado para a pele, com ingredientes naturais e veganos que purificam, hidratam e renovam, deixando seu rosto radiante e saudável."
+                            data-rating="3.9" data-reviews="113" data-seller="Loja EcoBloom" data-frete="6% de frete"
+                            onclick="abrirSaibaMais(
+      this.dataset.nome,
+      this.dataset.preco,
+      this.dataset.imagem,
+      this.dataset.descricao,
+      this.dataset.oldpreco,
+      this.dataset.desconto,
+      this.dataset.rating,
+      this.dataset.reviews,
+      this.dataset.seller,
+      this.dataset.frete
+  )">
+                            Saiba Mais
+                        </button>
+                        <button class="btn-small" data-nome="Máscara" data-preco="R$ 89,90"
+                            data-imagem="/img/mascara.jpg" onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+                            Adicionar ao Carrinho
+                        </button>
+                        <button class="btn-fav" data-nome="Máscara" data-preco="R$ 89,90" data-imagem="/img/mascara.jpg"
+                            onclick="toggleFavorito(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem,
+                                this
+                            )">
+                            Favoritar <span class="heart">♡</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <section id="novos"></section>
+    <section class="destaques container">
+        <header class="section-header">
+            <h3>Destaques dos nossos novos produtos</h3>
+        </header>
+        <div class="destaques-grid">
+            <div class="banner-small">
+                <img src="img/esfoliante.jpg" alt="">
+                <div class="banner-small-txt">
+                    <h4>Esfoliante</h4>
+                    <p>Renove a sua pele com o frescor da natureza! Nosso esfoliante 100% natural remove as células
+                        mortas delicadamente, estimulando a renovação celular e deixando a pele macia, suave e radiante.
+                        Ideal para todos os tipos de pele, com fragrância suave e ingredientes vegetais que cuidam
+                        profundamente.</p>
+                </div>
+            </div>
+            <div class="banner-small">
+                <img src="img/aguam.jpg" alt="">
+                <div class="banner-small-txt">
+                    <h4>Água micelar</h4>
+                    <p>Descubra o poder da limpeza suave com a nossa água micelar 100% natural. Remove impurezas,
+                        oleosidade e maquiagem sem agredir a pele, deixando-a fresca, hidratada e equilibrada. Fórmula
+                        vegana e livre de químicos agressivos, perfeita para todos os tipos de pele.</p>
+                </div>
+            </div>
+            <div class="banner-small">
+                <img src="img/espumab.webp" alt="">
+                <div class="banner-small-txt">
+                    <h4>Espuma de barbear</h4>
+                    <p>Transforme seu ritual de barbear em um momento de cuidado com a nossa espuma 100% natural. Com
+                        textura cremosa e ingredientes vegetais, amolece os fios, facilita o deslizar da lâmina e
+                        protege a pele contra irritações. Vegana, suave e com fragrância leve para uma sensação de
+                        frescor e conforto após cada barbear.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <section id="perguntas"></section>
+    <section class="faq container">
+        <header class="section-header">
+            <h3>Perguntas frequentes</h3>
+        </header>
+        <div class="faq-grid">
+            <details>
+                <summary>Posso acompanhar o rastreio do meu pedido em tempo real?</summary>
+                <p>Pode, mas só disponibilizamos o rastreio no nosso aplicativo mobile.</p>
+            </details>
+            <details>
+                <summary>Posso devolver um produto?</summary>
+                <p>Sim, a política de devolução em até 7 dias úteis para todos os nossos itens.</p>
+            </details>
+            <details>
+                <summary>Quais as formas de pagamento?</summary>
+                <p>Cartão de crédito ou debito, Pix e Boleto.</p>
+            </details>
+            <details>
+                <summary>Vocês vendem produtos sustentáveis?</summary>
+                <p>Temos uma seção dedicada a produtos com certificação ecológica.</p>
+            </details>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <section id="rod"></section>
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>Atendimento</h4>
+                <ul>
+                    <li><a href="/suporte/suporte.html">Central de ajuda</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sobre</h4>
+                <ul>
+                    <li><a href="/quemsomos/quemsomos.html">Quem somos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Formas de pagamento</h4>
+                <div class="payments">
+                    <ul>
+                        <li><a href="/pagamento/pagamento.html">Pix</a></li>
+                        <li><a href="/pagamento/pagamento.html">Credito/Debito</a></li>
+                        <li><a href="/pagamento/pagamento.html">Boleto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

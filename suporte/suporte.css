@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --green-dark: #006400;
+  --green-light: #7FFF00;
+  --off-white: #FFFFF0;
+  --white: #FFFFFF;
+  --gray-light: #f0f4f0;
+  --gray-medium: #555;
+  --shadow: rgba(0, 100, 0, 0.15);
+  --border-light: #d0e8c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--white);
+  color: var(--green-dark);
+  min-height: 100vh;
+}
+
+.header {
+  background-color: #f5f5f5;
+  padding: 1rem 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.container-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  display: flex;
+  align-items: center;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  gap: 0.8rem;
+}
+
+.brand-logo {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+.brand-text h1 {
+  font-size: 1.6rem;
+  margin: 0;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.brand-text small {
+  display: block;
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1;
+}
+
+
+.container {
+  max-width: 720px;
+  width: 100%;
+  background: var(--off-white);
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+h2,
+h3 {
+  color: var(--green-dark);
+  font-weight: 700;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--green-light);
+  padding-bottom: 0.4rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: var(--green-dark);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rating {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 2.4rem;
+  justify-content: center;
+}
+
+.rating input[type="radio"] {
+  display: none;
+}
+
+.rating label {
+  cursor: pointer;
+  color: var(--gray-light);
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.rating input[type="radio"]:checked~label,
+.rating label:hover,
+.rating label:hover~label {
+  color: var(--green-light);
+}
+
+.faq-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faq-question {
+  width: 100%;
+  background: var(--white);
+  border: 2px solid var(--green-dark);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.faq-question:hover,
+.faq-question:focus {
+  background: var(--green-light);
+  color: var(--green-dark);
+  outline: none;
+  border-color: var(--green-light);
+  box-shadow: 0 6px 16px rgba(127, 255, 0, 0.6);
+}
+
+.faq-answer {
+  background: var(--white);
+  border-left: 4px solid var(--green-light);
+  padding: 1rem 1.2rem;
+  border-radius: 0 14px 14px 14px;
+  box-shadow: 0 4px 12px var(--shadow);
+  color: var(--green-dark);
+  font-weight: 500;
+}
+
+.resolution-btns {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.resolution-btn {
+  background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+  border: none;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.3rem;
+  padding: 0.8rem 2.5rem;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 100, 0, 0.5);
+  transition: background 0.4s ease, box-shadow 0.3s ease;
+  min-width: 120px;
+  user-select: none;
+}
+
+.resolution-btn:hover,
+.resolution-btn:focus {
+  background: linear-gradient(90deg, var(--green-light), var(--green-dark));
+  box-shadow: 0 10px 28px rgba(127, 255, 0, 0.7);
+  outline: none;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--green-dark);
+  user-select: none;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--green-dark);
+  color: var(--green-dark);
+  font-weight: 500;
+  resize: vertical;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  min-height: 2.5rem;
+}
+
+textarea {
+  min-height: 6rem;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--green-light);
+  box-shadow: 0 0 8px var(--green-light);
+}
+
+button[type="submit"] {
+  align-self: flex-start;
+  background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+  border: none;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 0.8rem 2.5rem;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 100, 0, 0.5);
+  transition: background 0.4s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+button[type="submit"]:hover,
+button[type="submit"]:focus {
+  background: linear-gradient(90deg, var(--green-light), var(--green-dark));
+  box-shadow: 0 10px 28px rgba(127, 255, 0, 0.7);
+  outline: none;
+}
+
+.contact-info {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  justify-content: center;
+}
+
+.contact-item {
+  background: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px var(--shadow);
+  flex: 1 1 180px;
+  text-align: center;
+  color: var(--green-dark);
+}
+
+.contact-item h4 {
+  margin: 0 0 0.6rem 0;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.contact-item a {
+  color: var(--green-dark);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover,
+.contact-item a:focus {
+  color: var(--green-light);
+  outline: none;
+  text-decoration: underline;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .container-header {
+    justify-content: center;
+  }
+
+  .brand-text h1 {
+    font-size: 1.3rem;
+  }
+
+  .brand-logo {
+    height: 40px;
+  }
+
+  .container {
+    padding: 2rem 1.5rem;
+  }
+
+  .contact-info {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .faq-question {
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+  }
+}

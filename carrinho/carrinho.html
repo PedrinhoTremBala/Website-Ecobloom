@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carrinho - EcoBloom</title>
+    <link rel="stylesheet" href="/carrinho/carrinho.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+
+<body onload="verificarLogin(); mostrarCarrinho()">
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="/index.html" class="brand-link">
+                <img src="/img/logo1.png" alt="EcoBloom" class="brand-logo" />
+                <div class="brand-text">
+                    <h1>EcoBloom</h1>
+                    <small>Produtos naturais & sustentáveis</small>
+                </div>
+            </a>
+            <button onclick="window.location.href='/index.html'" aria-label="Voltar para o menu" class="btn-small"
+                style="white-space: nowrap;">
+                Voltar para o Menu
+            </button>
+        </div>
+    </header>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <main class="cart-container" role="main" aria-label="Itens do carrinho">
+        <ul id="listaCarrinho" tabindex="0" aria-live="polite" aria-relevant="additions removals"></ul>
+        <button onclick="finalizarCompra()" aria-label="Finalizar compra" class="btn-small">
+            Realizar pagamento
+        </button>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

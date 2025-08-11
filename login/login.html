@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - EcoBloom</title>
+    <link rel="stylesheet" href="/login/login.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="login-page">
+
+    <main class="login-container" role="main" aria-label="Área de login EcoBloom">
+        <h1>Entrar na EcoBloom</h1>
+        <form id="loginForm" onsubmit="event.preventDefault(); login();">
+            <label for="loginEmail" class="input-label">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="loginEmail" name="email" placeholder="E-mail" required autocomplete="email" />
+            </label>
+            <label for="loginSenha" class="input-label">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="loginSenha" name="senha" placeholder="Senha" required
+                    autocomplete="current-password" />
+            </label>
+
+            <button href="/index.html" type="submit" aria-label="Entrar">Entrar</button>
+        </form>
+        <p class="signup-text">
+            Ainda não tem conta? <a href="/cadastro/cadastro.html">Cadastre-se</a>
+        </p>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

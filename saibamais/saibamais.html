@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saiba Mais - EcoBloom</title>
+  <link rel="stylesheet" href="/saibamais/saibamais.css" />
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-link">
+        <img src="/img/logo1.png" alt="EcoBloom" class="brand-logo" />
+        <div class="brand-text">
+          <h1>EcoBloom</h1>
+          <small>Produtos naturais & sustentáveis</small>
+        </div>
+      </a>
+    </div>
+  </header>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <main class="container">
+    <div class="product-images">
+      <div class="main-image-wrap">
+        <img class="main-image" src="/img/placeholder-400.png" alt="Imagem do produto" />
+        <div id="freeShippingBadge" class="free-shipping" style="display:none; margin-top:0.75rem;">FRETE GRÁTIS</div>
+      </div>
+      <div id="thumbs" class="thumbs"></div>
+    </div>
+
+    <div class="product-info">
+      <h1>
+        <span class="label-official" id="labelOfficial" style="display:none;">Indicado</span>
+        <span id="productName">Produto</span>
+      </h1>
+
+      <div class="rating">
+        <div class="stars" id="stars">★★★★★</div>
+        <div class="reviews" id="reviews">0 avaliações</div>
+      </div>
+
+      <div class="price">
+        <div class="current-price" id="currentPrice">R$0,00</div>
+        <div class="old-discount" style="display:flex; align-items:center; gap:0.5rem;">
+          <div class="old-price" id="oldPrice" style="display:none;">R$0,00</div>
+          <div class="discount" id="discount" style="display:none;">-0%</div>
+        </div>
+      </div>
+
+      <div class="product-details">
+        <p><strong>Descrição curta:</strong> <span id="shortDesc">—</span></p>
+        <p><strong>Frete:</strong> <span id="freteInfo">Consulte o frete</span></p>
+        <p><strong>Garantia:</strong> <span id="garantia">7 dias</span></p>
+      </div>
+
+      <div class="quantity" aria-label="Quantidade do produto">
+        <button class="qty-btn" data-op="minus" aria-label="Diminuir quantidade">−</button>
+        <input type="number" id="quantity" value="1" min="1" />
+        <button class="qty-btn" data-op="plus" aria-label="Aumentar quantidade">+</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn-small" data-nome="Creme Hidratante" data-preco="R$ 39,90" data-imagem="/img/creme.jpg"
+          onclick="adicionarAoCarrinho(
+                                this.dataset.nome,
+                                this.dataset.preco,
+                                this.dataset.imagem
+                            )">
+          Adicionar ao Carrinho
+        </button>
+        <button id="btnBuy" class="btn btn-buy" href="/pagamento/pagamento.html">Comprar Agora</button>
+      </div>
+    </div>
+
+    <section class="product-description">
+      <h2>Descrição do Produto</h2>
+      <p id="longDescription">Descrição longa do produto... Carregue um produto para ver os detalhes.</p>
+    </section>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof carregarProduto === 'function') carregarProduto();
+    });
+  </script>
+</body>
+
+</html>

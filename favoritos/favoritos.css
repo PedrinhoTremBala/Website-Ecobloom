@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --primary-dark: #005500;
+  --primary-light: #66cc66;
+  --background: #fdfdf5;
+  --surface: #ffffff;
+  --border: #ccffcc;
+  --shadow-color: rgba(0, 85, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background);
+  color: var(--primary-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+}
+
+header {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+
+header button {
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary-light));
+  color: var(--surface);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+header button:hover,
+header button:focus {
+  background: linear-gradient(90deg, var(--primary-light), var(--primary-dark));
+  box-shadow: 0 6px 18px rgba(102, 204, 102, 0.7);
+  outline: none;
+}
+
+.favorites-container {
+  background-color: var(--surface);
+  max-width: 800px;
+  width: 100%;
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#listaFavoritos {
+  list-style: none;
+  max-height: 350px;
+  overflow-y: auto;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+
+#listaFavoritos:focus {
+  outline: none;
+  box-shadow: 0 0 8px var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+#listaFavoritos li {
+  padding: 1rem;
+  border-bottom: 1px solid var(--primary-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+#listaFavoritos li:last-child {
+  border-bottom: none;
+}
+
+#listaFavoritos li button {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--primary-dark);
+  transition: color 0.2s;
+}
+
+#listaFavoritos li button:hover,
+#listaFavoritos li button:focus {
+  color: var(--primary-light);
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.actions button {
+  background: var(--primary-dark);
+  color: var(--surface);
+  border: none;
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--shadow-color);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.actions button:hover,
+.actions button:focus {
+  background: var(--primary-light);
+  box-shadow: 0 6px 20px rgba(102, 204, 102, 0.7);
+  color: var(--primary-dark);
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .favorites-container {
+    padding: 1rem 1.5rem;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, Segoe UI, Roboto, Arial;
+  background: var(--white);
+  color: var(--green-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.header {
+  background: var(--white);
+  box-shadow: 0 4px 18px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--green-dark);
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.brand-text small {
+  display: block;
+  color: var(--green-light);
+  font-weight: 600;
+}
+
+.btn-small {
+  background: linear-gradient(90deg, var(--green-dark), var(--green-light));
+  color: var(--white);
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: filter 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-small:hover {
+  filter: brightness(1.2);
+}

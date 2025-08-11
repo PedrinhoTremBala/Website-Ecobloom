@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro - EcoBloom</title>
+    <link rel="stylesheet" href="/cadastro/cadastro.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="login-page cadastro">
+
+    <main class="login-container" role="main" aria-label="Área de cadastro EcoBloom">
+        <h1>Cadastro</h1>
+        <form id="cadastroForm" onsubmit="event.preventDefault(); cadastro();">
+            <label for="cadastroEmail" class="input-label">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="cadastroEmail" name="email" placeholder="E-mail" required
+                    autocomplete="email" />
+            </label>
+
+            <label for="cadastroSenha" class="input-label">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="cadastroSenha" name="senha" placeholder="Senha" required
+                    autocomplete="new-password" />
+            </label>
+
+            <button type="submit" aria-label="Cadastrar" class="btn-small">Cadastrar</button>
+        </form>
+        <p class="signup-text">
+            Já tem conta? <a href="/login/login.html">Entrar</a>
+        </p>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

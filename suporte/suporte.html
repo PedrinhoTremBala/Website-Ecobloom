@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suporte EcoBloom</title>
+  <link rel="stylesheet" href="/suporte/suporte.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="container-header">
+      <a href="/index.html" class="brand-link">
+        <img src="/img/logo1.png" alt="EcoBloom" class="brand-logo" />
+        <div class="brand-text">
+          <h1>EcoBloom</h1>
+          <small>Produtos naturais &amp; sustentáveis</small>
+        </div>
+      </a>
+    </div>
+  </header>
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  <main role="main" aria-labelledby="suporte-title">
+    <div class="container">
+      <h2 id="suporte-title" tabindex="0">Central de Suporte EcoBloom</h2>
+      <p class="lead" tabindex="0">Estamos aqui para ajudar! Avalie nosso suporte, veja as perguntas frequentes ou envie
+        sua mensagem.</p>
+
+      <section class="section" aria-labelledby="avaliacao-title">
+        <h3 id="avaliacao-title">Avalie nosso Suporte</h3>
+        <form aria-label="Formulário para avaliação do suporte" onsubmit="return false;">
+          <div class="rating" role="radiogroup" aria-labelledby="avaliacao-title" aria-describedby="rating-desc">
+            <span id="rating-desc" class="sr-only">Escolha uma nota de 1 a 5 estrelas</span>
+            <input type="radio" id="star5" name="rating" value="5" />
+            <label for="star5" title="5 estrelas">★</label>
+            <input type="radio" id="star4" name="rating" value="4" />
+            <label for="star4" title="4 estrelas">★</label>
+            <input type="radio" id="star3" name="rating" value="3" />
+            <label for="star3" title="3 estrelas">★</label>
+            <input type="radio" id="star2" name="rating" value="2" />
+            <label for="star2" title="2 estrelas">★</label>
+            <input type="radio" id="star1" name="rating" value="1" />
+            <label for="star1" title="1 estrela">★</label>
+          </div>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <h3 id="faq-title">Perguntas Frequentes</h3>
+        <ul class="faq-list">
+          <li>
+            <button class="faq-question" aria-expanded="false" aria-controls="faq1" aria-describedby="faq1-desc">Como
+              faço para acompanhar meu pedido?</button>
+            <div id="faq1" class="faq-answer" role="region" aria-live="polite" aria-atomic="true" hidden>
+              <p id="faq1-desc">Você pode acompanhar seu pedido na área "Meus Pedidos" após fazer login na sua conta
+                EcoBloom.</p>
+            </div>
+          </li>
+          <li>
+            <button class="faq-question" aria-expanded="false" aria-controls="faq2" aria-describedby="faq2-desc">Quais
+              formas de pagamento são aceitas?</button>
+            <div id="faq2" class="faq-answer" role="region" aria-live="polite" aria-atomic="true" hidden>
+              <p id="faq2-desc">Aceitamos cartões de crédito, boleto bancário e PIX.</p>
+            </div>
+          </li>
+          <li>
+            <button class="faq-question" aria-expanded="false" aria-controls="faq3" aria-describedby="faq3-desc">Qual o
+              prazo para troca ou devolução?</button>
+            <div id="faq3" class="faq-answer" role="region" aria-live="polite" aria-atomic="true" hidden>
+              <p id="faq3-desc">Você tem até 7 dias após o recebimento para solicitar troca ou devolução, conforme nossa
+                política.</p>
+            </div>
+          </li>
+          <li>
+            <button class="faq-question" aria-expanded="false" aria-controls="faq4" aria-describedby="faq4-desc">Recebi
+              um produto com defeito, o que devo fazer?</button>
+            <div id="faq4" class="faq-answer" role="region" aria-live="polite" aria-atomic="true" hidden>
+              <p id="faq4-desc">Envie fotos do produto e a descrição do problema pelo formulário de contato para que
+                possamos ajudar.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="resolvido-title">
+        <h3 id="resolvido-title">Resolvemos seu problema?</h3>
+        <div class="resolution-btns" role="group" aria-label="Resposta sobre resolução do problema">
+          <button type="button" class="resolution-btn" aria-pressed="false">Sim</button>
+          <button type="button" class="resolution-btn" aria-pressed="false">Não</button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="contato-title">
+        <h3 id="contato-title">Envie sua Mensagem</h3>
+        <form id="contact-form" action="#" method="POST" aria-describedby="contact-desc" novalidate>
+          <p id="contact-desc" class="sr-only">Formulário para enviar mensagens ao suporte EcoBloom</p>
+
+          <label for="name">Nome completo *</label>
+          <input type="text" id="name" name="name" required placeholder="Seu nome completo" />
+
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" required placeholder="email@exemplo.com" />
+
+          <label for="subject">Assunto *</label>
+          <input type="text" id="subject" name="subject" required placeholder="Assunto da mensagem" />
+
+          <label for="message">Mensagem *</label>
+          <textarea id="message" name="message" required placeholder="Escreva sua mensagem aqui"></textarea>
+
+          <button type="submit" href="/index.html">Enviar Mensagem</button>
+        </form>
+      </section>
+
+      <section class="section" aria-labelledby="contato-direto-title">
+        <h3 id="contato-direto-title">Entre em contato conosco</h3>
+        <div class="contact-info">
+          <div class="contact-item" role="region" aria-label="Telefone">
+            <h4>Telefone</h4>
+            <a href="">+55 (11) 0000000000</a>
+          </div>
+          <div class="contact-item" role="region" aria-label="WhatsApp">
+            <h4>WhatsApp</h4>
+            <a href="" target="_blank" rel="noopener noreferrer">Clique para conversar</a>
+          </div>
+          <div class="contact-item" role="region" aria-label="E-mail">
+            <h4>E-mail</h4>
+            <a href="">suporte@ecobloom.com.br</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+
+</html>

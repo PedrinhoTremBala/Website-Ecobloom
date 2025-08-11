@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pagamento - EcoBloom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/pagamento/pagamento.css" />
+</head>
+
+<body>
+  <main class="page" role="main">
+    <section class="right-panel" aria-label="Formulário de pagamento">
+      <form id="paymentForm" novalidate>
+        <h2>Finalizar compra</h2>
+        <fieldset class="payment-method-field" aria-label="Métodos de pagamento">
+          <legend>Selecione o método de pagamento</legend>
+          <div class="payment-methods" role="radiogroup" aria-label="Métodos de pagamento">
+            <button type="button" class="payment-method" data-method="pix" aria-pressed="false">💸 Pix</button>
+            <button type="button" class="payment-method" data-method="card" aria-pressed="false">💳 Cartão</button>
+            <button type="button" class="payment-method" data-method="boleto" aria-pressed="false">🧾 Boleto</button>
+          </div>
+        </fieldset>
+
+        <div class="forms-wrapper">
+          <div id="form-pix" class="method-form hidden" aria-hidden="true">
+            <p class="muted">Pague com Pix pelo QR Code ou copie a chave.</p>
+            <div class="pix-wrap">
+              <img src="" alt="Imagem do QR Code Pix" class="pix-qr" />
+              <div class="pix-info">
+                <label for="pixKey">Chave Pix</label>
+                <div class="input-row">
+                  <input id="pixKey" name="pixKey" type="text" readonly value="11937551396" />
+                  <button type="button" id="copyPix">Copiar</button>
+                </div>
+                <small class="muted">O pagamento é identificado automaticamente para pedidos com mesma chave.</small>
+              </div>
+            </div>
+          </div>
+          <div id="form-boleto" class="method-form hidden" aria-hidden="true">
+            <p class="muted">Ao gerar o boleto, ele ficará disponível para download e pagável em bancos e apps.</p>
+            <div class="field">
+              <label for="payerNameBoleto">Nome do pagador</label>
+              <input id="payerNameBoleto" name="payerNameBoleto" type="text" placeholder="Nome completo" />
+            </div>
+            <div class="actions-inline">
+              <button type="button" class="pay-btn" id="generateBoleto">Gerar boleto</button>
+            </div>
+          </div>
+          <div id="form-card" class="method-form hidden" aria-hidden="true">
+            <div class="card-preview" aria-hidden="false">
+              <div class="card card-front" id="cardFront" aria-hidden="false">
+                <div class="card-top">
+                  <div class="chip" aria-hidden="true"></div>
+                  <div id="cardBrand" class="card-brand">CARD</div>
+                </div>
+                <div class="card-number" id="previewNumber">0000 0000 0000 0000</div>
+                <div class="card-footer">
+                  <div class="card-holder">
+                    <small>Nome</small>
+                    <div id="previewName">SEU NOME AQUI</div>
+                  </div>
+                  <div class="card-expiry">
+                    <small>Validade</small>
+                    <div id="previewExpiry">MM/AA</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="name">Nome no cartão</label>
+              <input id="name" name="name" type="text" placeholder="Nome como no cartão" autocomplete="cc-name" />
+              <div class="error" id="err-name" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="card-number">Número do cartão</label>
+              <input id="card-number" name="card-number" inputmode="numeric" maxlength="23"
+                placeholder="0000 0000 0000 0000" autocomplete="cc-number" />
+              <div class="card-icons" id="cardIcons" aria-hidden="true"></div>
+              <div class="error" id="err-card" aria-live="polite"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="expiry">Validade (MM/AA)</label>
+                <input id="expiry" name="expiry" inputmode="numeric" maxlength="5" placeholder="MM/AA"
+                  autocomplete="cc-exp" />
+                <div class="error" id="err-expiry" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label for="cvv">CVV</label>
+                <input id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="4" placeholder="123"
+                  autocomplete="cc-csc" />
+                <div class="error" id="err-cvv" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="installments">Parcelamento</label>
+              <select id="installments" name="installments">
+                <option value="1">1x sem juros</option>
+                <option value="2">2x sem juros</option>
+                <option value="3">3x sem juros</option>
+                <option value="6">6x (juros)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <h3>Dados de contato e envio</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="seu@email.com" required autocomplete="email" />
+            <div class="error" id="err-email" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label for="phone">Telefone</label>
+            <input id="phone" name="phone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" />
+            <div class="error" id="err-phone" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Endereço</label>
+          <input id="address" name="address" type="text" placeholder="Rua, número, complemento"
+            autocomplete="street-address" />
+          <div class="error" id="err-address" aria-live="polite"></div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="pay-btn" id="payBtn" disabled>
+            <span class="btn-text">Pagar</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="ghost" id="cancelBtn" onclick="location.href='/'">Cancelar</button>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const methods = Array.from(document.querySelectorAll('.payment-method'));
+      const forms = {
+        pix: document.getElementById('form-pix'),
+        card: document.getElementById('form-card'),
+        boleto: document.getElementById('form-boleto')
+      };
+      let selected = null;
+
+      methods.forEach(btn => {
+        btn.addEventListener('click', () => {
+          methods.forEach(b => {
+            b.classList.remove('selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', 'true');
+          selected = btn.dataset.method;
+          Object.values(forms).forEach(f => {
+            f.classList.add('hidden');
+            f.setAttribute('aria-hidden', 'true');
+          });
+          if (forms[selected]) {
+            forms[selected].classList.remove('hidden');
+            forms[selected].setAttribute('aria-hidden', 'false');
+          }
+          validateFormState();
+        });
+      });
+
+      const copyBtn = document.getElementById('copyPix');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const pixKey = document.getElementById('pixKey');
+          if (!pixKey) return;
+          navigator.clipboard?.writeText(pixKey.value).then(() => {
+            copyBtn.textContent = 'Copiado';
+            setTimeout(() => copyBtn.textContent = 'Copiar', 1500);
+          }).catch(() => {
+            alert('Não foi possível copiar a chave Pix.');
+          });
+        });
+      }
+      const previewNumber = document.getElementById('previewNumber');
+      const previewName = document.getElementById('previewName');
+      const previewExpiry = document.getElementById('previewExpiry');
+      const cardNumberInput = document.getElementById('card-number');
+      const nameInput = document.getElementById('name');
+      const expiryInput = document.getElementById('expiry');
+
+      [cardNumberInput, nameInput, expiryInput].forEach(el => {
+        if (!el) return;
+        el.addEventListener('input', () => {
+          if (cardNumberInput) previewNumber.textContent = formatCardNumber(cardNumberInput.value || '0000 0000 0000 0000');
+          if (nameInput) previewName.textContent = nameInput.value.toUpperCase() || 'SEU NOME AQUI';
+          if (expiryInput) previewExpiry.textContent = expiryInput.value || 'MM/AA';
+        });
+      });
+
+      function formatCardNumber(v) {
+        return v.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+      }
+      const payBtn = document.getElementById('payBtn');
+      const form = document.getElementById('paymentForm');
+
+      function validateFormState() {
+        const email = document.getElementById('email').value.trim();
+        const address = document.getElementById('address').value.trim();
+        let ok = email.length > 5 && address.length > 3 && selected !== null;
+        if (selected === 'card') {
+          const cn = (cardNumberInput?.value || '').replace(/\D/g, '');
+          const nm = (nameInput?.value || '').trim();
+          const ex = (expiryInput?.value || '').trim();
+          ok = ok && cn.length >= 13 && nm.length > 3 && ex.length >= 4;
+        }
+        payBtn.disabled = !ok;
+      }
+
+      form.addEventListener('input', validateFormState);
+
+
+      document.getElementById('generateBoleto')?.addEventListener('click', () => {
+        alert('Boleto gerado (simulação). Faça download na próxima tela.');
+      });
+    })();
+  </script>
+</body>
+
+</html>

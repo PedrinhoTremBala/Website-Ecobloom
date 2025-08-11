@@ -1,0 +1,403 @@
+:root {
+  --green-dark: #006400;
+  --green-light: #7FFF00;
+  --off-white: #FFFFF0;
+  --white: #FFFFFF;
+  --shadow: rgba(0, 100, 0, 0.12);
+  --maxw: 1080px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fdfdf5;
+  color: #005500;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 2rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.product-images {
+  text-align: center;
+}
+
+.main-image-wrap {
+  display: inline-block;
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 85, 0, 0.08);
+  border: 1px solid rgba(0, 85, 0, 0.04);
+}
+
+.product-images .main-image {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 85, 0, 0.15);
+  display: block;
+  object-fit: contain;
+}
+
+.thumbs {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.thumbs img,
+.thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.12s;
+}
+
+.thumbs img:hover,
+.thumb:hover {
+  transform: translateY(-3px);
+}
+
+.thumb.active,
+.thumb.active img,
+.thumbs img.active {
+  border-color: #66cc66;
+}
+
+.free-shipping,
+#freeShippingBadge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  background: #66cc66;
+  color: #fff;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.product-info h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.label-official {
+  display: inline-block;
+  background: #66cc66;
+  color: #fff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  font-weight: 600;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rating .stars {
+  color: #ffaa00;
+  font-weight: 700;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.current-price {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #005500;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.discount {
+  background: #ff4444;
+  color: #fff;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.product-details p {
+  margin-bottom: 0.5rem;
+}
+
+.free-shipping {
+  color: #66cc66;
+  font-weight: 600;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.qty-btn {
+  background: #fff;
+  border: 2px solid #005500;
+  padding: 0.2rem 0.6rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 6px;
+  user-select: none;
+}
+
+.qty-btn:active {
+  transform: translateY(1px);
+}
+
+#quantity {
+  width: 3rem;
+  text-align: center;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 0.2rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  flex: 1;
+  padding: 0.8rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.08s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-add-cart {
+  background: #005500;
+  color: #fff;
+}
+
+.btn-add-cart:hover {
+  background: #004400;
+}
+
+.btn-buy {
+  background: #66cc66;
+  color: #005500;
+}
+
+.btn-buy:hover {
+  background: #55aa55;
+}
+
+.btn-small {
+  background: #66cc66;
+  color: #005500;
+  color: var(--white);
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.btn-small:hover {
+  filter: brightness(1.02);
+  background: #55aa55;
+}
+
+.product-description,
+.product-specs,
+.reviews {
+  grid-column: span 2;
+  margin-top: 2rem;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 85, 0, 0.05);
+  box-shadow: 0 6px 18px rgba(0, 85, 0, 0.03);
+}
+
+.product-specs table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.product-specs td {
+  padding: 0.6rem;
+  border: 1px solid #eee;
+}
+
+.review-summary {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.average-rating {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #005500;
+}
+
+.review-list .review {
+  padding: 1rem;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  background: #fcfff7;
+}
+
+.review-list .review header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 1rem 0;
+  grid-column: span 2;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .product-description,
+  .product-specs,
+  .reviews {
+    grid-column: span 1;
+  }
+
+  .main-image-wrap {
+    max-width: 100%;
+    padding: 8px;
+  }
+
+  .current-price {
+    font-size: 1.6rem;
+  }
+
+  .thumbs img,
+  .thumb {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, Segoe UI, Roboto, Arial;
+  background: var(--white);
+  color: var(--green-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.header {
+  background: var(--white);
+  box-shadow: 0 4px 18px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--green-dark);
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.brand-text small {
+  display: block;
+  color: var(--green-light);
+  font-weight: 600;
+}
+
+.brand-link h1,
+.brand-link small {
+  color: inherit;
+}
+
+main.container {
+  margin-top: 2rem;
+}
